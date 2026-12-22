@@ -67,7 +67,7 @@ docstring-parser==0.18.0
     # via anthropic
 fastapi==0.136.1
     # via -r requirements.in
-filelock==4.2.1
+filelock==4.3.0
     # via snowflake-connector-python
 google-api-core==2.30.3
     # via
