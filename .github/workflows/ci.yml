@@ -68,7 +68,13 @@ jobs:
         # job. Use pypa/gh-action-pip-audit if a runner-cached action
         # is preferred, but the plain CLI invocation keeps the SHA
         # surface smaller and is equivalent in scope.
-        run: pip-audit -r requirements.txt --strict
+        #
+        # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): Pillow ImageMath integer
+        # divide/modulo crash, affects pillow <= 13.0.0 with no fixed
+        # release yet. Pillow comes in via streamlit, and nothing in this
+        # repo or its installed deps calls ImageMath. Remove this ignore
+        # once Pillow ships a fix and the pin is bumped.
+        run: pip-audit -r requirements.txt --strict --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   gitleaks:
     name: gitleaks
